@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "name": "array",
+      "query": "\"boundary ledger\"",
+      "note": "array-boundary",
+      "marker": "A01",
+      "objectId": "sha256-d3374d22e788109a373a705f8fada4e0096577c8d530e038d2730c98176b6ea5",
+      "receiptId": "qr_797859f5c08c41d2814ef4ea"
+    },
+    {
+      "name": "string",
+      "query": "\"terminator ledger\"",
+      "note": "string-capacity",
+      "marker": "S02",
+      "objectId": "sha256-56dd929dcc9503238ae85931db9f777a7ce74ec7c4ae589f6ba580d02640f810",
+      "receiptId": "qr_ec9813789a1f421883ed37a8"
+    },
+    {
+      "name": "pointer",
+      "query": "\"destination ledger\"",
+      "note": "pointer-output",
+      "marker": "P03",
+      "objectId": "sha256-e8259e544fa11a1b8c2859c1944980a5b4d0be6b4d96d931ca19817bac8bcc6f",
+      "receiptId": "qr_d7c230359e7e472990dc29cb"
+    },
+    {
+      "name": "integer",
+      "query": "\"range ledger\"",
+      "note": "integer-range",
+      "marker": "I04",
+      "objectId": "sha256-564bd6dc46e1cc09f0e17dfe6b9f521a1ae5a095bac7d0643a4b487971b5ba1d",
+      "receiptId": "qr_4e6884d9dac34e60a50b315b"
+    },
+    {
+      "name": "input",
+      "query": "\"conversion ledger\"",
+      "note": "input-conversion",
+      "marker": "R05",
+      "objectId": "sha256-762e139984eeb09094b1728763edf2b74a69aaa6c8b4ddeddd07dbdab784fc37",
+      "receiptId": "qr_294f174a5251405ca3f5e75d"
+    }
+  ],
+  "missingQueryReturnedZeroHits": true,
+  "tamperedImageRejected": true,
+  "tamperedImageExit": 1
+}
