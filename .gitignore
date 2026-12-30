@@ -2,3 +2,6 @@ node_modules/
 fresh-proof/
 freshly-built/
 *.tmp
+
+fresh-proof-v2/
+triage-output/

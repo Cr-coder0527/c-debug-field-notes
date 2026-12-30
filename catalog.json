@@ -1,0 +1,26 @@
+{
+  "topics": [
+    {"id":"array","query":"boundary ledger","note":"array-boundary","marker":"A01","lab":"array"},
+    {"id":"string","query":"terminator ledger","note":"string-capacity","marker":"S02","lab":"string"},
+    {"id":"pointer","query":"destination ledger","note":"pointer-output","marker":"P03","lab":"pointer"},
+    {"id":"integer","query":"range ledger","note":"integer-range","marker":"I04","lab":"integer"},
+    {"id":"input","query":"conversion ledger","note":"input-conversion","marker":"R05","lab":"input"},
+    {"id":"allocation","query":"allocation ledger","note":"allocation-size","marker":"M06","lab":"allocation"},
+    {"id":"loop","query":"progress ledger","note":"reverse-loop","marker":"L07","lab":"loop"},
+    {"id":"line","query":"line ledger","note":"line-reading","marker":"T08","lab":"line"},
+    {"id":"file","query":"stream ledger","note":"file-read-status","marker":"F09","lab":"file"}
+  ],
+  "cases": [
+    {"id":"one-past-end","question":"A 3-element array is read at index 3.","topics":["array"],"check":"Review the actual extent and reject index 3 before dereferencing."},
+    {"id":"exact-fit-string","question":"Why does a 4-byte buffer store sun, but not moon?","topics":["string"],"check":"Reserve a terminator and compare against the accessible source extent."},
+    {"id":"unchanged-caller","question":"A function assigns 9, but the caller's integer stays 42.","topics":["pointer"],"check":"Check whether the function received a copy or the address of the caller's object."},
+    {"id":"integer-boundary","question":"Adding one to INT_MAX is expected to wrap; is that safe?","topics":["integer"],"check":"Check representability before addition; signed overflow has undefined behavior."},
+    {"id":"partial-token","question":"A number parser accepts 12x as 12.","topics":["input"],"check":"Require complete conversion and check trailing non-whitespace before updating output."},
+    {"id":"undersized-allocation","question":"A huge element count produces a very small allocation size.","topics":["allocation"],"check":"Check size multiplication before allocating and preserve the caller's pointer on failure."},
+    {"id":"reverse-wrap","question":"A size_t reverse loop uses i >= 0, so it never stops.","topics":["loop","array"],"check":"Prove the remaining-count invariant and check the index against the actual extent."},
+    {"id":"truncated-line","question":"A four-byte destination accepts a long prefix and the next call reads leftover bytes.","topics":["line","string"],"check":"Distinguish exact fit from truncation, drain rejected lines, and reserve the NUL byte."},
+    {"id":"eof-as-byte","question":"A char receives fgetc and mistakes a real byte for EOF.","topics":["file"],"check":"Keep the int result until the EOF and ferror checks are complete."},
+    {"id":"line-to-number","question":"A bounded line reader passes a truncated numeric prefix into strtol.","topics":["line","input"],"check":"Require a complete line first, then a complete integer token; reject either failure."},
+    {"id":"array-from-allocation","question":"A wrapped allocation count is reused as the array length.","topics":["allocation","array"],"check":"Validate allocation size and independently establish the actual extent before indexing."}
+  ]
+}
