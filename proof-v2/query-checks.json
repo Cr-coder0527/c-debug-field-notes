@@ -1,0 +1,79 @@
+{
+  "checks": [
+    {
+      "name": "array",
+      "query": "\"boundary ledger\"",
+      "note": "array-boundary",
+      "marker": "A01",
+      "objectId": "sha256-d3374d22e788109a373a705f8fada4e0096577c8d530e038d2730c98176b6ea5",
+      "receiptId": "qr_160e0570fa4c4268b821bb29"
+    },
+    {
+      "name": "string",
+      "query": "\"terminator ledger\"",
+      "note": "string-capacity",
+      "marker": "S02",
+      "objectId": "sha256-56dd929dcc9503238ae85931db9f777a7ce74ec7c4ae589f6ba580d02640f810",
+      "receiptId": "qr_ff171d7c2c8b4ffe9fdd0b8d"
+    },
+    {
+      "name": "pointer",
+      "query": "\"destination ledger\"",
+      "note": "pointer-output",
+      "marker": "P03",
+      "objectId": "sha256-e8259e544fa11a1b8c2859c1944980a5b4d0be6b4d96d931ca19817bac8bcc6f",
+      "receiptId": "qr_c05b719b923246c5bfcb6199"
+    },
+    {
+      "name": "integer",
+      "query": "\"range ledger\"",
+      "note": "integer-range",
+      "marker": "I04",
+      "objectId": "sha256-564bd6dc46e1cc09f0e17dfe6b9f521a1ae5a095bac7d0643a4b487971b5ba1d",
+      "receiptId": "qr_ed88abc39b1f45228bf75af8"
+    },
+    {
+      "name": "input",
+      "query": "\"conversion ledger\"",
+      "note": "input-conversion",
+      "marker": "R05",
+      "objectId": "sha256-762e139984eeb09094b1728763edf2b74a69aaa6c8b4ddeddd07dbdab784fc37",
+      "receiptId": "qr_656c8b679b4647b1b15eb625"
+    },
+    {
+      "name": "allocation",
+      "query": "\"allocation ledger\"",
+      "note": "allocation-size",
+      "marker": "M06",
+      "objectId": "sha256-d0edc7f6943b724f0fffff6fb4614c8a43bacd79048cf5529faab712f237081a",
+      "receiptId": "qr_b696369309b949aaae379bdf"
+    },
+    {
+      "name": "loop",
+      "query": "\"progress ledger\"",
+      "note": "reverse-loop",
+      "marker": "L07",
+      "objectId": "sha256-53811c5e417bcfc6f0fc17c6864741dfb480359c330a1220ba20a1c95b130d34",
+      "receiptId": "qr_11320a9237fd42e7a62992e8"
+    },
+    {
+      "name": "line",
+      "query": "\"line ledger\"",
+      "note": "line-reading",
+      "marker": "T08",
+      "objectId": "sha256-31f45eb126bd80fd68f9d0d4ce10bcc152f588e14ed32f0333d972997e287c55",
+      "receiptId": "qr_994b37d007234a3ab6f2892c"
+    },
+    {
+      "name": "file",
+      "query": "\"stream ledger\"",
+      "note": "file-read-status",
+      "marker": "F09",
+      "objectId": "sha256-6a436d9f504253c23416eca5313794b805d87af6a13d4b73938228169e00e80f",
+      "receiptId": "qr_0f4d1f3ed8d4445286d8ddae"
+    }
+  ],
+  "missingQueryReturnedZeroHits": true,
+  "tamperedImageRejected": true,
+  "tamperedImageExit": 1
+}
