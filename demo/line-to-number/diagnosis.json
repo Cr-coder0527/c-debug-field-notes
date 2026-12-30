@@ -1,0 +1,40 @@
+{
+  "format": "c-debug-diagnostic-v1",
+  "status": "evidence-retrieved-for-known-synthetic-case",
+  "case": "line-to-number",
+  "question": "A bounded line reader passes a truncated numeric prefix into strtol.",
+  "suggestedCheck": "Require a complete line first, then a complete integer token; reject either failure.",
+  "pin": {
+    "sha256": "5db643604edd6840146b222aa8870f1465608192782372f4b8cc5384dc19c262",
+    "stateRoot": "sha256-e87f9298add44e7622dfc0d29ab50b46908d2c0457edab91a9e6915f681c355c"
+  },
+  "evidence": [
+    {
+      "id": "line",
+      "query": "\"line ledger\"",
+      "note": "line-reading",
+      "marker": "T08",
+      "locator": "source: notes/line-reading/SKILL.md\nlocator: lines 5-14",
+      "text": "# Bounded line input — T08: line ledger\n\nChoose the unit being read: a whole line is different from a whitespace-delimited token. Reserve one byte for the NUL terminator. A line of exactly capacity-1 bytes fits if the next byte is newline or EOF; a line with another data byte is too long. Merely finding no newline in an fgets buffer does not establish truncation: the line may fit exactly or end at EOF.\n\nA line reader must distinguish a complete line, end-of-input with no bytes, overflow, invalid embedded NUL, and I/O error. For rejected long text, drain the rest of that line through newline or EOF so the next call starts at the next record. Do not parse a truncated prefix as a complete value. Specify what happens to the output buffer on failure.\n\nSafe witness: with capacity 4, read \"sun\\n\", then \"moon\\n\", then \"ok\\n\": first succeeds, second rejects and drains, third succeeds. Also cover a final nonempty line without newline, an empty line, capacity 1, and embedded NUL. The reference lab sets a valid rejected destination to the empty string and leaves the length output unchanged; invalid arguments change neither. This is a text-line reader, not a general binary record parser.\n\nChinese quick hint: 先明确按行还是按词读取；缓冲区需留出末尾零字节。超长行拒绝并读完余下整行，避免把余下内容当成下一次输入。空行和 EOF 不同。",
+      "objectId": "sha256-31f45eb126bd80fd68f9d0d4ce10bcc152f588e14ed32f0333d972997e287c55",
+      "receiptId": "qr_a9383d057aae47e69e4d5a9d",
+      "receipt": "line.receipt.json",
+      "citation": "line.cite.json",
+      "witness": "sh lab/test.sh line"
+    },
+    {
+      "id": "input",
+      "query": "\"conversion ledger\"",
+      "note": "input-conversion",
+      "marker": "R05",
+      "locator": "source: notes/input-conversion/SKILL.md\nlocator: lines 5-14",
+      "text": "# Input conversion — R05: conversion ledger\n\nFor a complete integer token, checking only a parsed number is insufficient. After confirming a source NUL-terminated string, use strtol with an end pointer and errno reset to zero. Reject no conversion, ERANGE, values outside the destination int range, and trailing non-whitespace when the contract allows only one complete token. Convert to int only after all checks succeed. Use unsigned char conversion when calling isspace.\n\nA return code is not the parsed integer: input \"0\" is a valid number. Failure must not silently reuse an old output value. This contract leaves destination unchanged on error and reports failure separately.\n\nTests: \"  -12 \" succeeds, \"0\" succeeds, \"12x\" fails, whitespace-only fails, an oversized number fails, NULL input and output fail. Consider an explicit rule for leading signs and whitespace; do not infer one from a sample.\n\nChinese quick hint: strtol 的 end 指针表示转换停止的位置。检查没有转换、ERANGE、int 范围、尾部多余字符，再把结果转换为 int。",
+      "objectId": "sha256-762e139984eeb09094b1728763edf2b74a69aaa6c8b4ddeddd07dbdab784fc37",
+      "receiptId": "qr_f648f8a735ad48c0a12f5ef7",
+      "receipt": "input.receipt.json",
+      "citation": "input.cite.json",
+      "witness": "sh lab/test.sh input"
+    }
+  ],
+  "limitation": "Receipts prove query record/replay and integrity, not correctness of C advice or the safety of an arbitrary program. No user code or private text is collected; only fixed public catalog queries were sent to local MCP."
+}
